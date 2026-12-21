@@ -4,6 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
 
+   <!-- Google Font: Kumbh Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght@400;500;700;800&display=swap"
+    rel="stylesheet"
+  />
+
   <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
   <link href="./styles.css" rel="stylesheet">
   
@@ -11,25 +19,422 @@
 </head>
 <body>
 
-  Collections
-  Men
-  Women
-  About
-  Contact
+<!-- Skip to Main Content -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  Sneaker Company
+  <!-- Live Region for Screen Reader Announcements -->
+  <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
-  Fall Limited Edition Sneakers
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <!-- Hamburger Button (Mobile & Tablet) -->
+        <button
+          id="menu-open-btn"
+          class="menu-toggle-btn"
+          type="button"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <svg width="16" height="15" viewBox="0 0 16 15" fill="currentColor" aria-hidden="true">
+            <path d="M16 12v3H0v-3h16Zm0-6v3H0V6h16Zm0-6v3H0V0h16Z" />
+          </svg>
+        </button>
 
-  These low-profile sneakers are your perfect casual wear companion. Featuring a 
-  durable rubber outer sole, they’ll withstand everything the weather can offer.
+        <!-- Brand Logo -->
+        <a href="#" class="brand-logo" aria-label="sneakers home">sneakers</a>
 
-  $125.00
-  50%
-  $250.00
+        <!-- Desktop Navigation -->
+        <nav class="desktop-nav" aria-label="Primary navigation">
+          <ul class="desktop-nav-list">
+            <li><a href="#collections" class="desktop-nav-link" data-route="collections">Collections</a></li>
+            <li><a href="#men" class="desktop-nav-link" data-route="men">Men</a></li>
+            <li><a href="#women" class="desktop-nav-link is-active" data-route="women" aria-current="page">Women</a></li>
+            <li><a href="#about" class="desktop-nav-link" data-route="about">About</a></li>
+            <li><a href="#contact" class="desktop-nav-link" data-route="contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
 
-  0
-  Add to cart
+      <div class="header-right">
+        <!-- Cart Button -->
+        <button
+          id="cart-toggle-btn"
+          class="cart-toggle-btn"
+          type="button"
+          aria-label="Shopping cart, 0 items"
+          aria-expanded="false"
+          aria-controls="cart-dropdown"
+        >
+          <svg width="22" height="20" viewBox="0 0 22 20" fill="currentColor" aria-hidden="true">
+            <path d="M20.925 3.641H3.863L3.61.816A.896.896 0 0 0 2.717 0H.897a.896.896 0 1 0 0 1.792h1l1.031 11.483c.073.828.52 1.726 1.291 2.336C2.83 17.385 4.099 20 6.359 20c1.875 0 3.197-1.87 2.554-3.642h4.905c-.642 1.77.677 3.642 2.555 3.642a2.72 2.72 0 0 0 2.717-2.717 2.72 2.72 0 0 0-2.717-2.717H6.365c-.681 0-1.274-.41-1.53-1.009l14.321-.842a.896.896 0 0 0 .817-.677l1.821-7.283a.897.897 0 0 0-.87-1.114ZM6.358 18.208a.926.926 0 0 1 0-1.85.926.926 0 0 1 0 1.85Zm10.015 0a.926.926 0 0 1 0-1.85.926.926 0 0 1 0 1.85Zm2.021-7.243-13.8.81-.57-6.341h15.753l-1.383 5.53Z" />
+          </svg>
+          <span id="cart-badge" class="cart-badge" aria-hidden="true">0</span>
+        </button>
+
+        <!-- Profile Avatar -->
+        <button class="avatar-btn" type="button" aria-label="User profile">
+          <img
+            src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=160&h=160&q=80"
+            alt="User profile avatar"
+            class="avatar-img"
+            onerror="this.src='https://placehold.co/100x100/1d2025/ffffff?text=U'"
+          />
+        </button>
+
+        <!-- Cart Dropdown -->
+        <section
+          id="cart-dropdown"
+          class="cart-dropdown"
+          aria-label="Shopping cart"
+          aria-hidden="true"
+        >
+          <h2 class="cart-header">Cart</h2>
+          <div id="cart-body" class="cart-body">
+            <p class="cart-empty-msg">Your cart is empty.</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </header>
+
+  <!-- Slide-in Mobile & Tablet Navigation Drawer -->
+  <div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
+  <aside
+    id="mobile-drawer"
+    class="mobile-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Mobile navigation menu"
+    aria-hidden="true"
+  >
+    <button
+      id="menu-close-btn"
+      class="drawer-close-btn"
+      type="button"
+      aria-label="Close navigation menu"
+    >
+      <svg width="14" height="15" viewBox="0 0 14 15" fill="currentColor" aria-hidden="true">
+        <path d="m11.596.782 2.122 2.122L9.12 7.499l4.597 4.597-2.122 2.122L7 9.62l-4.595 4.597-2.122-2.122L4.878 7.5.282 2.904 2.404.782l4.595 4.596L11.596.782Z" />
+      </svg>
+    </button>
+    <nav aria-label="Mobile navigation">
+      <ul class="drawer-nav-list">
+        <li><a href="#collections" class="drawer-nav-link" data-route="collections">Collections</a></li>
+        <li><a href="#men" class="drawer-nav-link" data-route="men">Men</a></li>
+        <li><a href="#women" class="drawer-nav-link" data-route="women">Women</a></li>
+        <li><a href="#about" class="drawer-nav-link" data-route="about">About</a></li>
+        <li><a href="#contact" class="drawer-nav-link" data-route="contact">Contact</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- Main Product Content (Women / Active Product View) -->
+  <main id="main-content" class="product-page app-view is-active" data-view="women">
+    <!-- Left Column: Product Gallery -->
+    <section class="gallery-section" aria-label="Product images">
+      <figure class="main-image-wrapper">
+        <button
+          id="main-image-trigger"
+          class="main-image-trigger"
+          type="button"
+          aria-label="Open enlarged product image gallery"
+        >
+          <img
+            id="main-product-img"
+            class="main-product-img"
+            src="https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=1000&q=85"
+            alt="Fall Limited Edition Sneakers — side and sole view on warm orange background"
+            onerror="this.src='https://placehold.co/800x800/d96b14/ffffff?text=Sneaker+1'"
+          />
+        </button>
+
+        <!-- Mobile/Tablet Carousel Arrows -->
+        <button
+          id="mobile-prev-btn"
+          class="carousel-btn carousel-btn--prev"
+          type="button"
+          aria-label="Previous product image"
+        >
+          <svg width="12" height="18" viewBox="0 0 12 18" fill="none" aria-hidden="true">
+            <path d="M11 1 3 9l8 8" stroke="currentColor" stroke-width="3" />
+          </svg>
+        </button>
+        <button
+          id="mobile-next-btn"
+          class="carousel-btn carousel-btn--next"
+          type="button"
+          aria-label="Next product image"
+        >
+          <svg width="13" height="18" viewBox="0 0 13 18" fill="none" aria-hidden="true">
+            <path d="m2 1 8 8-8 8" stroke="currentColor" stroke-width="3" />
+          </svg>
+        </button>
+      </figure>
+
+      <!-- Desktop Thumbnails -->
+      <div id="desktop-thumbnails" class="thumbnails-list" role="group" aria-label="Product image thumbnails"></div>
+    </section>
+
+    <!-- Right Column: Product Details -->
+    <article class="product-info">
+      <p class="company-name">Sneaker Company</p>
+      <h1 class="product-title">Fall Limited Edition Sneakers</h1>
+      <p class="product-description">
+        These low-profile sneakers are your perfect casual wear companion. Featuring a durable rubber outer sole, they’ll withstand everything the weather can offer.
+      </p>
+
+      <div class="pricing-row" aria-label="Pricing">
+        <div class="price-current-group">
+          <span class="price-current">$125.00</span>
+          <span class="discount-badge" aria-label="50 percent off">50%</span>
+        </div>
+        <span class="price-original" aria-label="Original price $250.00">$250.00</span>
+      </div>
+
+      <div class="purchase-actions">
+        <!-- Quantity Selector -->
+        <div class="quantity-selector" role="group" aria-label="Quantity selector">
+          <button
+            id="qty-minus-btn"
+            class="qty-btn"
+            type="button"
+            aria-label="Decrease quantity"
+          >
+            <svg width="12" height="4" viewBox="0 0 12 4" fill="currentColor" aria-hidden="true">
+              <path d="M11.357 3.332A.641.641 0 0 0 12 2.69V.643A.641.641 0 0 0 11.357 0H.643A.641.641 0 0 0 0 .643v2.046c0 .357.287.643.643.643h10.714Z" />
+            </svg>
+          </button>
+          <span id="qty-value" class="qty-value" aria-live="polite">0</span>
+          <button
+            id="qty-plus-btn"
+            class="qty-btn"
+            type="button"
+            aria-label="Increase quantity"
+          >
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+              <path d="M12 7.023V4.977a.641.641 0 0 0-.643-.643h-3.69V.643A.641.641 0 0 0 7.022 0H4.977a.641.641 0 0 0-.643.643v3.69H.643A.641.641 0 0 0 0 4.978v2.046c0 .356.287.643.643.643h3.69v3.691c0 .356.288.643.644.643h2.046a.641.641 0 0 0 .643-.643v-3.69h3.691A.641.641 0 0 0 12 7.022Z" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Add to Cart Button -->
+        <button id="add-to-cart-btn" class="btn-primary btn-add-cart" type="button">
+          <svg width="18" height="16" viewBox="0 0 22 20" fill="currentColor" aria-hidden="true">
+            <path d="M20.925 3.641H3.863L3.61.816A.896.896 0 0 0 2.717 0H.897a.896.896 0 1 0 0 1.792h1l1.031 11.483c.073.828.52 1.726 1.291 2.336C2.83 17.385 4.099 20 6.359 20c1.875 0 3.197-1.87 2.554-3.642h4.905c-.642 1.77.677 3.642 2.555 3.642a2.72 2.72 0 0 0 2.717-2.717 2.72 2.72 0 0 0-2.717-2.717H6.365c-.681 0-1.274-.41-1.53-1.009l14.321-.842a.896.896 0 0 0 .817-.677l1.821-7.283a.897.897 0 0 0-.87-1.114ZM6.358 18.208a.926.926 0 0 1 0-1.85.926.926 0 0 1 0 1.85Zm10.015 0a.926.926 0 0 1 0-1.85.926.926 0 0 1 0 1.85Zm2.021-7.243-13.8.81-.57-6.341h15.753l-1.383 5.53Z" />
+          </svg>
+          <span>Add to cart</span>
+        </button>
+      </div>
+    </article>
+  </main>
+
+  <!-- Collections View -->
+  <section id="view-collections" class="subpage-container app-view" data-view="collections" aria-labelledby="collections-heading">
+    <header class="subpage-header">
+      <p class="subpage-eyebrow">Season 2026</p>
+      <h1 id="collections-heading" class="subpage-title">Collections</h1>
+      <p>Explore curated silhouettes crafted with premium leather, breathable knits, and weather-ready rubber soles.</p>
+    </header>
+    <div class="catalog-grid">
+      <article class="product-card">
+        <div class="product-card-img-wrap">
+          <img class="product-card-img" src="https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=80" alt="Fall Limited Edition Sneakers" />
+        </div>
+        <div class="product-card-body">
+          <h2 class="product-card-title">Fall Limited Edition</h2>
+          <p>Our signature low-profile casual sneaker in warm earth tones.</p>
+          <p class="product-card-price">$125.00</p>
+          <button class="btn-primary" type="button" data-route="women">View Product</button>
+        </div>
+      </article>
+      <article class="product-card">
+        <div class="product-card-img-wrap">
+          <img class="product-card-img" src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=800&q=80" alt="Pastel Street Runners" />
+        </div>
+        <div class="product-card-body">
+          <h2 class="product-card-title">Pastel Street Runners</h2>
+          <p>Featherweight cushioning built for all-day city movement.</p>
+          <p class="product-card-price">$140.00</p>
+          <button class="btn-primary" type="button" data-route="women">Explore</button>
+        </div>
+      </article>
+      <article class="product-card">
+        <div class="product-card-img-wrap">
+          <img class="product-card-img" src="https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=800&q=80" alt="Urban Classic Canvas" />
+        </div>
+        <div class="product-card-body">
+          <h2 class="product-card-title">Urban Classic Canvas</h2>
+          <p>Minimalist vulcanized sole paired with durable organic canvas.</p>
+          <p class="product-card-price">$95.00</p>
+          <button class="btn-primary" type="button" data-route="men">Explore</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Men View -->
+  <section id="view-men" class="subpage-container app-view" data-view="men" aria-labelledby="men-heading">
+    <header class="subpage-header">
+      <p class="subpage-eyebrow">Men's Footwear</p>
+      <h1 id="men-heading" class="subpage-title">Men's Sneakers</h1>
+      <p>Clean lines, rugged traction, and everyday comfort engineered for every step.</p>
+    </header>
+    <div class="catalog-grid">
+      <article class="product-card">
+        <div class="product-card-img-wrap">
+          <img class="product-card-img" src="https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=800&q=80" alt="Apex Court Low" />
+        </div>
+        <div class="product-card-body">
+          <h2 class="product-card-title">Apex Court Low</h2>
+          <p>Structured leather upper with padded collar support.</p>
+          <p class="product-card-price">$135.00</p>
+          <button class="btn-primary" type="button" data-route="women">Shop Details</button>
+        </div>
+      </article>
+      <article class="product-card">
+        <div class="product-card-img-wrap">
+          <img class="product-card-img" src="https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=800&q=80" alt="Trail Cruiser" />
+        </div>
+        <div class="product-card-body">
+          <h2 class="product-card-title">Trail Cruiser</h2>
+          <p>Weather-resistant outsole designed for urban and light trail wear.</p>
+          <p class="product-card-price">$155.00</p>
+          <button class="btn-primary" type="button" data-route="women">Shop Details</button>
+        </div>
+      </article>
+      <article class="product-card">
+        <div class="product-card-img-wrap">
+          <img class="product-card-img" src="https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=80" alt="Fall Limited Edition Sneakers" />
+        </div>
+        <div class="product-card-body">
+          <h2 class="product-card-title">Fall Limited Edition</h2>
+          <p>Unisex limited release with signature rubber outer sole.</p>
+          <p class="product-card-price">$125.00</p>
+          <button class="btn-primary" type="button" data-route="women">Shop Details</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- About View -->
+  <section id="view-about" class="subpage-container app-view" data-view="about" aria-labelledby="about-heading">
+    <div class="about-grid">
+      <div>
+        <p class="subpage-eyebrow">Sneaker Company</p>
+        <h1 id="about-heading" class="subpage-title">Crafted for Everyday Movement</h1>
+        <p>
+          Founded with a simple goal—make timeless, durable sneakers without unnecessary bulk—Sneaker Company blends minimalist design with all-weather performance. Every pair is constructed with responsibly sourced materials and a reinforced rubber outer sole built to last.
+        </p>
+        <div class="about-stats">
+          <div>
+            <p class="stat-value">120k+</p>
+            <p class="stat-label">Pairs Sold</p>
+          </div>
+          <div>
+            <p class="stat-value">4.9/5</p>
+            <p class="stat-label">Avg Rating</p>
+          </div>
+          <div>
+            <p class="stat-value">100%</p>
+            <p class="stat-label">Weather-Ready</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <img
+          class="about-hero-img"
+          src="https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=1000&q=85"
+          alt="Sneaker Company studio showcase"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact View -->
+  <section id="view-contact" class="subpage-container app-view" data-view="contact" aria-labelledby="contact-heading">
+    <header class="subpage-header">
+      <p class="subpage-eyebrow">Get in Touch</p>
+      <h1 id="contact-heading" class="subpage-title">Contact Us</h1>
+      <p>Have a question about sizing, orders, or wholesale? Send us a message and our team will reply within 24 hours.</p>
+    </header>
+    <form id="contact-form" class="contact-form" novalidate>
+      <div class="form-group">
+        <label class="form-label" for="contact-name">Full Name</label>
+        <input id="contact-name" class="form-input" type="text" placeholder="Alex Rivera" required />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="contact-email">Email Address</label>
+        <input id="contact-email" class="form-input" type="email" placeholder="alex@example.com" required />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="contact-message">Message</label>
+        <textarea id="contact-message" class="form-textarea" placeholder="How can we help you?" required></textarea>
+      </div>
+      <button class="btn-primary" type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <!-- Lightbox Modal -->
+  <div
+    id="lightbox-overlay"
+    class="lightbox-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Enlarged product image gallery"
+    aria-hidden="true"
+  >
+    <div class="lightbox-content">
+      <button
+        id="lightbox-close-btn"
+        class="lightbox-close-btn"
+        type="button"
+        aria-label="Close lightbox gallery"
+      >
+        <svg width="20" height="20" viewBox="0 0 14 15" fill="currentColor" aria-hidden="true">
+          <path d="m11.596.782 2.122 2.122L9.12 7.499l4.597 4.597-2.122 2.122L7 9.62l-4.595 4.597-2.122-2.122L4.878 7.5.282 2.904 2.404.782l4.595 4.596L11.596.782Z" />
+        </svg>
+      </button>
+
+      <div class="lightbox-stage">
+        <img
+          id="lightbox-main-img"
+          class="lightbox-main-img"
+          src=""
+          alt=""
+        />
+
+        <button
+          id="lightbox-prev-btn"
+          class="carousel-btn lightbox-arrow lightbox-arrow--prev"
+          type="button"
+          aria-label="Previous image"
+        >
+          <svg width="13" height="18" viewBox="0 0 12 18" fill="none" aria-hidden="true">
+            <path d="M11 1 3 9l8 8" stroke="currentColor" stroke-width="3" />
+          </svg>
+        </button>
+        <button
+          id="lightbox-next-btn"
+          class="carousel-btn lightbox-arrow lightbox-arrow--next"
+          type="button"
+          aria-label="Next image"
+        >
+          <svg width="13" height="18" viewBox="0 0 13 18" fill="none" aria-hidden="true">
+            <path d="m2 1 8 8-8 8" stroke="currentColor" stroke-width="3" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="lightbox-thumbnails" class="lightbox-thumbnails" role="group" aria-label="Lightbox image thumbnails"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
   
   <script src="./script.js"></script>
 </body>
