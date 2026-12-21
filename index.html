@@ -19,7 +19,7 @@
 </head>
 <body>
 
-<!-- Skip to Main Content -->
+ <!-- Skip to Main Content -->
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <!-- Live Region for Screen Reader Announcements -->
@@ -77,7 +77,7 @@
         <!-- Profile Avatar -->
         <button class="avatar-btn" type="button" aria-label="User profile">
           <img
-            src="./images/image-avatar.png"
+            src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=160&h=160&q=80"
             alt="User profile avatar"
             class="avatar-img"
             onerror="this.src='https://placehold.co/100x100/1d2025/ffffff?text=U'"
@@ -131,8 +131,17 @@
     </nav>
   </aside>
 
-  <!-- Main Product Content (Women / Active Product View) -->
-  <main id="main-content" class="product-page app-view is-active" data-view="women">
+  <!-- Main Product Content (Dedicated Dynamic Product Detail Page) -->
+  <main id="main-content" class="product-page app-view is-active" data-view="product">
+    <nav class="pdp-breadcrumb" aria-label="Breadcrumb">
+      <button id="pdp-back-btn" class="back-link-btn" type="button">
+        <svg width="10" height="14" viewBox="0 0 12 18" fill="none" aria-hidden="true">
+          <path d="M10 2 3 9l7 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span id="pdp-back-label">Back to Collections</span>
+      </button>
+    </nav>
+
     <!-- Left Column: Product Gallery -->
     <section class="gallery-section" aria-label="Product images">
       <figure class="main-image-wrapper">
@@ -145,7 +154,7 @@
           <img
             id="main-product-img"
             class="main-product-img"
-            src="./images/image-product-1.jpg"
+            src="https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=1000&q=85"
             alt="Fall Limited Edition Sneakers — side and sole view on warm orange background"
             onerror="this.src='https://placehold.co/800x800/d96b14/ffffff?text=Sneaker+1'"
           />
@@ -180,18 +189,18 @@
 
     <!-- Right Column: Product Details -->
     <article class="product-info">
-      <p class="company-name">Sneaker Company</p>
-      <h1 class="product-title">Fall Limited Edition Sneakers</h1>
-      <p class="product-description">
+      <p id="pdp-company" class="company-name">Sneaker Company</p>
+      <h1 id="pdp-title" class="product-title">Fall Limited Edition Sneakers</h1>
+      <p id="pdp-description" class="product-description">
         These low-profile sneakers are your perfect casual wear companion. Featuring a durable rubber outer sole, they’ll withstand everything the weather can offer.
       </p>
 
       <div class="pricing-row" aria-label="Pricing">
         <div class="price-current-group">
-          <span class="price-current">$125.00</span>
-          <span class="discount-badge" aria-label="50 percent off">50%</span>
+          <span id="pdp-price-current" class="price-current">$125.00</span>
+          <span id="pdp-discount" class="discount-badge" aria-label="50 percent off">50%</span>
         </div>
-        <span class="price-original" aria-label="Original price $250.00">$250.00</span>
+        <span id="pdp-price-original" class="price-original" aria-label="Original price $250.00">$250.00</span>
       </div>
 
       <div class="purchase-actions">
@@ -238,41 +247,12 @@
       <h1 id="collections-heading" class="subpage-title">Collections</h1>
       <p>Explore curated silhouettes crafted with premium leather, breathable knits, and weather-ready rubber soles.</p>
     </header>
-    <div class="catalog-grid">
-      <article class="product-card">
-        <div class="product-card-img-wrap">
-          <img class="product-card-img" src="./images/image-product-1.jpg" alt="Fall Limited Edition Sneakers" />
-        </div>
-        <div class="product-card-body">
-          <h2 class="product-card-title">Fall Limited Edition</h2>
-          <p>Our signature low-profile casual sneaker in warm earth tones.</p>
-          <p class="product-card-price">$125.00</p>
-          <button class="btn-primary" type="button" data-route="women">View Product</button>
-        </div>
-      </article>
-      <article class="product-card">
-        <div class="product-card-img-wrap">
-          <img class="product-card-img" src="./images/image-product-2.jpg" alt="Pastel Street Runners" />
-        </div>
-        <div class="product-card-body">
-          <h2 class="product-card-title">Pastel Street Runners</h2>
-          <p>Featherweight cushioning built for all-day city movement.</p>
-          <p class="product-card-price">$140.00</p>
-          <button class="btn-primary" type="button" data-route="women">Explore</button>
-        </div>
-      </article>
-      <article class="product-card">
-        <div class="product-card-img-wrap">
-          <img class="product-card-img" src="./images/image-product-3.jpg" alt="Urban Classic Canvas" />
-        </div>
-        <div class="product-card-body">
-          <h2 class="product-card-title">Urban Classic Canvas</h2>
-          <p>Minimalist vulcanized sole paired with durable organic canvas.</p>
-          <p class="product-card-price">$95.00</p>
-          <button class="btn-primary" type="button" data-route="men">Explore</button>
-        </div>
-      </article>
+    <div id="collections-filter-bar" class="filter-bar" role="group" aria-label="Filter collections by category">
+      <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+      <button class="filter-btn" type="button" data-filter="men" aria-pressed="false">Men</button>
+      <button class="filter-btn" type="button" data-filter="women" aria-pressed="false">Women</button>
     </div>
+    <div id="collections-grid" class="catalog-grid"></div>
   </section>
 
   <!-- Men View -->
@@ -282,41 +262,17 @@
       <h1 id="men-heading" class="subpage-title">Men's Sneakers</h1>
       <p>Clean lines, rugged traction, and everyday comfort engineered for every step.</p>
     </header>
-    <div class="catalog-grid">
-      <article class="product-card">
-        <div class="product-card-img-wrap">
-          <img class="product-card-img" src="./images/image-product-4.jpg" alt="Apex Court Low" />
-        </div>
-        <div class="product-card-body">
-          <h2 class="product-card-title">Apex Court Low</h2>
-          <p>Structured leather upper with padded collar support.</p>
-          <p class="product-card-price">$135.00</p>
-          <button class="btn-primary" type="button" data-route="women">Shop Details</button>
-        </div>
-      </article>
-      <article class="product-card">
-        <div class="product-card-img-wrap">
-          <img class="product-card-img" src="./images/image-product-3.jpg" alt="Trail Cruiser" />
-        </div>
-        <div class="product-card-body">
-          <h2 class="product-card-title">Trail Cruiser</h2>
-          <p>Weather-resistant outsole designed for urban and light trail wear.</p>
-          <p class="product-card-price">$155.00</p>
-          <button class="btn-primary" type="button" data-route="women">Shop Details</button>
-        </div>
-      </article>
-      <article class="product-card">
-        <div class="product-card-img-wrap">
-          <img class="product-card-img" src="./images/image-product-1.jpg" alt="Fall Limited Edition Sneakers" />
-        </div>
-        <div class="product-card-body">
-          <h2 class="product-card-title">Fall Limited Edition</h2>
-          <p>Unisex limited release with signature rubber outer sole.</p>
-          <p class="product-card-price">$125.00</p>
-          <button class="btn-primary" type="button" data-route="women">Shop Details</button>
-        </div>
-      </article>
-    </div>
+    <div id="men-grid" class="catalog-grid"></div>
+  </section>
+
+  <!-- Women View (Duplicated matching sneaker lineup) -->
+  <section id="view-women" class="subpage-container app-view" data-view="women" aria-labelledby="women-heading">
+    <header class="subpage-header">
+      <p class="subpage-eyebrow">Women's Footwear</p>
+      <h1 id="women-heading" class="subpage-title">Women's Sneakers</h1>
+      <p>Matching signature silhouettes tailored for everyday movement and all-weather comfort.</p>
+    </header>
+    <div id="women-grid" class="catalog-grid"></div>
   </section>
 
   <!-- About View -->
@@ -346,7 +302,7 @@
       <div>
         <img
           class="about-hero-img"
-          src="./images/image-product-1.jpg"
+          src="https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=1000&q=85"
           alt="Sneaker Company studio showcase"
         />
       </div>
@@ -376,6 +332,20 @@
       <button class="btn-primary" type="submit">Send Message</button>
     </form>
   </section>
+
+  <!-- Footer with Interactive Design Showcase Bar -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>&copy; 2026 sneakers. All rights reserved.</p>
+      <div class="showcase-bar" role="group" aria-label="Design state preview controls">
+        <span class="showcase-label">Preview States:</span>
+        <button id="preview-empty-cart" class="showcase-btn" type="button">Empty Cart</button>
+        <button id="preview-filled-cart" class="showcase-btn" type="button">Filled Cart</button>
+        <button id="preview-lightbox" class="showcase-btn" type="button">Lightbox</button>
+        <button id="preview-menu" class="showcase-btn" type="button">Mobile Menu</button>
+      </div>
+    </div>
+  </footer>
 
   <!-- Lightbox Modal -->
   <div

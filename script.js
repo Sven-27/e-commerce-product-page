@@ -1,43 +1,174 @@
-(function () {
+ (function () {
       "use strict";
 
       /* ------------------------------------------------------------------
-         Product Data & Gallery Images
+         Product Catalog Data (Men's duplicated into Women's lineup)
          ------------------------------------------------------------------ */
-      const PRODUCT = {
-        id: "fall-limited-edition-sneakers",
-        title: "Fall Limited Edition Sneakers",
-        price: 125.0,
-        images: [
-          {
-            src: "./images/image-product-1.jpg",
-            thumb: "./images/image-product-1-thumbnail.jpg",
-            alt: "Fall Limited Edition Sneakers — side and sole view on warm orange background"
-          },
-          {
-            src: "./images/image-product-2.jpg",
-            thumb: "./images/image-product-2-thumbnail.jpg",
-            alt: "Fall Limited Edition Sneakers — elevated angled view on neutral surface"
-          },
-          {
-            src: "./images/image-product-3.jpg",
-            thumb: "./images/image-product-3-thumbnail.jpg",
-            alt: "Fall Limited Edition Sneakers — profile view highlighting sole and laces"
-          },
-          {
-            src: "./images/image-product-4.jpg",
-            thumb: "./images/image-product-4-thumbnail.jpg",
-            alt: "Fall Limited Edition Sneakers — close-up studio shot"
-          }
-        ]
-      };
+      const BASE_STYLES = [
+        {
+          slug: "fall-limited-edition-sneakers",
+          company: "Sneaker Company",
+          title: "Fall Limited Edition Sneakers",
+          shortDescription: "Our signature low-profile casual sneaker in warm earth tones.",
+          description:
+            "These low-profile sneakers are your perfect casual wear companion. Featuring a durable rubber outer sole, they’ll withstand everything the weather can offer.",
+          price: 125.0,
+          originalPrice: 250.0,
+          discount: 50,
+          images: [
+            {
+              src: "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=1000&q=85",
+              thumb: "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=240&q=80",
+              alt: "Fall Limited Edition Sneakers — side and sole view on warm orange background"
+            },
+            {
+              src: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=1000&q=85",
+              thumb: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=240&q=80",
+              alt: "Fall Limited Edition Sneakers — elevated angled view on neutral surface"
+            },
+            {
+              src: "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=1000&q=85",
+              thumb: "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=240&q=80",
+              alt: "Fall Limited Edition Sneakers — profile view highlighting sole and laces"
+            },
+            {
+              src: "https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=1000&q=85",
+              thumb: "https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=240&q=80",
+              alt: "Fall Limited Edition Sneakers — close-up studio shot"
+            }
+          ]
+        },
+        {
+          slug: "apex-court-low",
+          company: "Sneaker Company",
+          title: "Apex Court Low",
+          shortDescription: "Structured leather upper with padded collar support.",
+          description:
+            "Inspired by vintage court classics, the Apex Court Low pairs a supple full-grain leather upper with cushioned ankle support and a grippy cupsole.",
+          price: 135.0,
+          originalPrice: 180.0,
+          discount: 25,
+          images: [
+            {
+              src: "https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=1000&q=85",
+              thumb: "https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=240&q=80",
+              alt: "Apex Court Low — studio profile view"
+            },
+            {
+              src: "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=1000&q=85",
+              thumb: "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=240&q=80",
+              alt: "Apex Court Low — warm angled view"
+            },
+            {
+              src: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=1000&q=85",
+              thumb: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=240&q=80",
+              alt: "Apex Court Low — top angle view"
+            },
+            {
+              src: "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=1000&q=85",
+              thumb: "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=240&q=80",
+              alt: "Apex Court Low — side lacing detail"
+            }
+          ]
+        },
+        {
+          slug: "trail-cruiser",
+          company: "Sneaker Company",
+          title: "Trail Cruiser",
+          shortDescription: "Weather-resistant outsole designed for urban and light trail wear.",
+          description:
+            "Built for unpredictable forecasts, the Trail Cruiser combines breathable ripstop panels with a deep-lug rubber outsole that handles city streets and weekend paths.",
+          price: 155.0,
+          originalPrice: 200.0,
+          discount: 23,
+          images: [
+            {
+              src: "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=1000&q=85",
+              thumb: "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=240&q=80",
+              alt: "Trail Cruiser — side silhouette view"
+            },
+            {
+              src: "https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=1000&q=85",
+              thumb: "https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=240&q=80",
+              alt: "Trail Cruiser — close-up studio view"
+            },
+            {
+              src: "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=1000&q=85",
+              thumb: "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=240&q=80",
+              alt: "Trail Cruiser — warm backdrop view"
+            },
+            {
+              src: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=1000&q=85",
+              thumb: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=240&q=80",
+              alt: "Trail Cruiser — angled pair view"
+            }
+          ]
+        },
+        {
+          slug: "pastel-street-runners",
+          company: "Sneaker Company",
+          title: "Pastel Street Runners",
+          shortDescription: "Featherweight cushioning built for all-day city movement.",
+          description:
+            "Lightweight foam midsoles and soft suede overlays give the Pastel Street Runners effortless bounce from morning commutes through late-evening walks.",
+          price: 140.0,
+          originalPrice: 175.0,
+          discount: 20,
+          images: [
+            {
+              src: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=1000&q=85",
+              thumb: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=240&q=80",
+              alt: "Pastel Street Runners — elevated angled view"
+            },
+            {
+              src: "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=1000&q=85",
+              thumb: "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=240&q=80",
+              alt: "Pastel Street Runners — side profile"
+            },
+            {
+              src: "https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=1000&q=85",
+              thumb: "https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=240&q=80",
+              alt: "Pastel Street Runners — studio shot"
+            },
+            {
+              src: "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=1000&q=85",
+              thumb: "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=240&q=80",
+              alt: "Pastel Street Runners — sole and heel detail"
+            }
+          ]
+        }
+      ];
+
+      // Build Men's catalog and duplicate every style for Women's catalog
+      const MEN_PRODUCTS = BASE_STYLES.map((style) => ({
+        ...style,
+        id: `men-${style.slug}`,
+        category: "men",
+        categoryLabel: "Men"
+      }));
+
+      const WOMEN_PRODUCTS = MEN_PRODUCTS.map((item) => ({
+        ...item,
+        id: `women-${item.slug}`,
+        category: "women",
+        categoryLabel: "Women"
+      }));
+
+      const ALL_PRODUCTS = [...MEN_PRODUCTS, ...WOMEN_PRODUCTS];
+
+      function getProductById(id) {
+        return ALL_PRODUCTS.find((p) => p.id === id) || WOMEN_PRODUCTS[0];
+      }
 
       /* ------------------------------------------------------------------
          State
          ------------------------------------------------------------------ */
+      let activeProduct = WOMEN_PRODUCTS[0];
+      let lastSection = "collections";
       let currentImageIndex = 0;
       let selectedQuantity = 0;
-      let cartQuantity = 0;
+      let cartItems = []; // Array of { id, qty }
+      let collectionsFilter = "all";
       let lastFocusedElement = null;
 
       /* ------------------------------------------------------------------
@@ -57,6 +188,22 @@
       const cartBadge = document.getElementById("cart-badge");
       const cartDropdown = document.getElementById("cart-dropdown");
       const cartBody = document.getElementById("cart-body");
+
+      // PDP Dynamic Fields
+      const pdpBackBtn = document.getElementById("pdp-back-btn");
+      const pdpBackLabel = document.getElementById("pdp-back-label");
+      const pdpCompany = document.getElementById("pdp-company");
+      const pdpTitle = document.getElementById("pdp-title");
+      const pdpDescription = document.getElementById("pdp-description");
+      const pdpPriceCurrent = document.getElementById("pdp-price-current");
+      const pdpDiscount = document.getElementById("pdp-discount");
+      const pdpPriceOriginal = document.getElementById("pdp-price-original");
+
+      // Catalog Grids & Filters
+      const collectionsFilterBar = document.getElementById("collections-filter-bar");
+      const collectionsGrid = document.getElementById("collections-grid");
+      const menGrid = document.getElementById("men-grid");
+      const womenGrid = document.getElementById("women-grid");
 
       // Gallery
       const mainProductImg = document.getElementById("main-product-img");
@@ -103,16 +250,23 @@
         return `$${amount.toFixed(2)}`;
       }
 
+      function capitalize(str) {
+        return str.charAt(0).toUpperCase() + str.slice(1);
+      }
+
       /* ------------------------------------------------------------------
-         Gallery & Thumbnails
+         Gallery & Thumbnails (Dynamic for activeProduct)
          ------------------------------------------------------------------ */
       function renderThumbnails(container, onSelect) {
         container.innerHTML = "";
-        PRODUCT.images.forEach((img, index) => {
+        activeProduct.images.forEach((img, index) => {
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "thumb-btn";
-          btn.setAttribute("aria-label", `View image ${index + 1} of ${PRODUCT.images.length}`);
+          btn.setAttribute(
+            "aria-label",
+            `View image ${index + 1} of ${activeProduct.images.length}`
+          );
           btn.dataset.index = String(index);
 
           const imgEl = document.createElement("img");
@@ -129,9 +283,9 @@
       }
 
       function updateActiveImage(index) {
-        const total = PRODUCT.images.length;
+        const total = activeProduct.images.length;
         currentImageIndex = (index + total) % total;
-        const activeImg = PRODUCT.images[currentImageIndex];
+        const activeImg = activeProduct.images[currentImageIndex];
 
         mainProductImg.src = activeImg.src;
         mainProductImg.alt = activeImg.alt;
@@ -145,6 +299,103 @@
             btn.setAttribute("aria-current", isActive ? "true" : "false");
           });
         });
+      }
+
+      /* ------------------------------------------------------------------
+         Catalog Card Rendering
+         ------------------------------------------------------------------ */
+      function createProductCard(product, sourceSection) {
+        const card = document.createElement("article");
+        card.className = "product-card";
+        card.innerHTML = `
+          <div class="product-card-img-wrap">
+            <img
+              class="product-card-img"
+              src="${product.images[0].src}"
+              alt="${product.title} (${product.categoryLabel})"
+              onerror="this.src='https://placehold.co/800x600/d96b14/ffffff?text=${encodeURIComponent(product.title)}'"
+            />
+          </div>
+          <div class="product-card-body">
+            <div class="product-card-meta">
+              <span class="category-badge">${product.categoryLabel}</span>
+              <span class="discount-badge" aria-label="${product.discount} percent off">${product.discount}%</span>
+            </div>
+            <h2 class="product-card-title">${product.title}</h2>
+            <p>${product.shortDescription}</p>
+            <div class="product-card-price-group">
+              <span class="product-card-price">${formatCurrency(product.price)}</span>
+              <span class="product-card-original">${formatCurrency(product.originalPrice)}</span>
+            </div>
+            <button class="btn-primary" type="button" data-product-id="${product.id}" data-from="${sourceSection}">
+              View Product
+            </button>
+          </div>
+        `;
+
+        const viewBtn = card.querySelector("[data-product-id]");
+        viewBtn.addEventListener("click", () => {
+          lastSection = sourceSection;
+          openProductPage(product.id, sourceSection);
+        });
+
+        return card;
+      }
+
+      function renderCatalogGrid(container, products, sourceSection) {
+        container.innerHTML = "";
+        products.forEach((product) => {
+          container.appendChild(createProductCard(product, sourceSection));
+        });
+      }
+
+      function renderCollections() {
+        const filtered =
+          collectionsFilter === "all"
+            ? ALL_PRODUCTS
+            : ALL_PRODUCTS.filter((p) => p.category === collectionsFilter);
+        renderCatalogGrid(collectionsGrid, filtered, "collections");
+      }
+
+      /* ------------------------------------------------------------------
+         Dedicated Product Detail Page (PDP)
+         ------------------------------------------------------------------ */
+      function populateProductPage(product, sourceSection) {
+        activeProduct = product;
+        selectedQuantity = 0;
+        currentImageIndex = 0;
+        qtyValue.textContent = "0";
+
+        pdpCompany.textContent = `${product.company} • ${product.categoryLabel}`;
+        pdpTitle.textContent = product.title;
+        pdpDescription.textContent = product.description;
+        pdpPriceCurrent.textContent = formatCurrency(product.price);
+        pdpDiscount.textContent = `${product.discount}%`;
+        pdpDiscount.setAttribute("aria-label", `${product.discount} percent off`);
+        pdpPriceOriginal.textContent = formatCurrency(product.originalPrice);
+        pdpPriceOriginal.setAttribute(
+          "aria-label",
+          `Original price ${formatCurrency(product.originalPrice)}`
+        );
+
+        const backTarget = sourceSection || product.category || "collections";
+        lastSection = backTarget;
+        pdpBackLabel.textContent = `Back to ${capitalize(backTarget)}`;
+
+        renderThumbnails(desktopThumbnails, updateActiveImage);
+        renderThumbnails(lightboxThumbnails, updateActiveImage);
+        updateActiveImage(0);
+      }
+
+      function openProductPage(productId, sourceSection, updateHash = true) {
+        const product = getProductById(productId);
+        populateProductPage(product, sourceSection);
+        setActiveView("product", product.category);
+        if (updateHash) {
+          window.location.hash = `#product/${product.id}`;
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        announce(`Viewing ${product.title}`);
       }
 
       /* ------------------------------------------------------------------
@@ -174,62 +425,95 @@
       }
 
       /* ------------------------------------------------------------------
-         Cart Dropdown
+         Multi-Item Cart Dropdown
          ------------------------------------------------------------------ */
+      function getTotalCartCount() {
+        return cartItems.reduce((sum, entry) => sum + entry.qty, 0);
+      }
+
+      function addToCart(productId, quantity) {
+        const existing = cartItems.find((entry) => entry.id === productId);
+        if (existing) {
+          existing.qty += quantity;
+        } else {
+          cartItems.push({ id: productId, qty: quantity });
+        }
+        renderCart();
+      }
+
       function renderCart() {
-        cartBadge.textContent = String(cartQuantity);
-        cartBadge.classList.toggle("is-visible", cartQuantity > 0);
+        const totalCount = getTotalCartCount();
+        cartBadge.textContent = String(totalCount);
+        cartBadge.classList.toggle("is-visible", totalCount > 0);
         cartToggleBtn.setAttribute(
           "aria-label",
-          `Shopping cart, ${cartQuantity} ${cartQuantity === 1 ? "item" : "items"}`
+          `Shopping cart, ${totalCount} ${totalCount === 1 ? "item" : "items"}`
         );
 
-        if (cartQuantity === 0) {
+        if (cartItems.length === 0) {
           cartBody.innerHTML = `<p class="cart-empty-msg">Your cart is empty.</p>`;
           return;
         }
 
-        const total = PRODUCT.price * cartQuantity;
+        let grandTotal = 0;
+        const itemsHtml = cartItems
+          .map((entry) => {
+            const product = getProductById(entry.id);
+            const subtotal = product.price * entry.qty;
+            grandTotal += subtotal;
+            return `
+              <div class="cart-item">
+                <img
+                  src="${product.images[0].thumb}"
+                  alt="${product.title}"
+                  class="cart-item-thumb"
+                  onerror="this.src='https://placehold.co/100x100/d96b14/ffffff?text=S'"
+                />
+                <div class="cart-item-details">
+                  <p class="cart-item-title">${product.title} (${product.categoryLabel})</p>
+                  <p>
+                    <span>${formatCurrency(product.price)} x ${entry.qty}</span>
+                    <span class="cart-item-total">${formatCurrency(subtotal)}</span>
+                  </p>
+                </div>
+                <button
+                  class="cart-delete-btn"
+                  type="button"
+                  data-remove-id="${product.id}"
+                  aria-label="Remove ${product.title} from cart"
+                >
+                  <svg width="14" height="16" viewBox="0 0 14 16" fill="currentColor" aria-hidden="true">
+                    <path d="M0 2.625V1.75C0 1.334.334 1 .75 1h3.5l.294-.584A.741.741 0 0 1 5.213 0h3.571a.75.75 0 0 1 .672.416L9.75 1h3.5c.416 0 .75.334.75.75v.875a.376.376 0 0 1-.375.375H.375A.376.376 0 0 1 0 2.625Zm13 1.75V14.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 1 14.5V4.375C1 4.169 1.169 4 1.375 4h11.25c.206 0 .375.169.375.375ZM4.5 6.5c0-.275-.225-.5-.5-.5s-.5.225-.5.5v7c0 .275.225.5.5.5s.5-.225.5-.5v-7Zm3 0c0-.275-.225-.5-.5-.5s-.5.225-.5.5v7c0 .275.225.5.5.5s.5-.225.5-.5v-7Zm3 0c0-.275-.225-.5-.5-.5s-.5.225-.5.5v7c0 .275.225.5.5.5s.5-.225.5-.5v-7Z" />
+                  </svg>
+                </button>
+              </div>
+            `;
+          })
+          .join("");
+
         cartBody.innerHTML = `
           <div class="cart-filled-content">
-            <div class="cart-item">
-              <img
-                src="${PRODUCT.images[0].thumb}"
-                alt="${PRODUCT.title}"
-                class="cart-item-thumb"
-                onerror="this.src='https://placehold.co/100x100/d96b14/ffffff?text=S'"
-              />
-              <div class="cart-item-details">
-                <p class="cart-item-title">${PRODUCT.title}</p>
-                <p>
-                  <span>${formatCurrency(PRODUCT.price)} x ${cartQuantity}</span>
-                  <span class="cart-item-total">${formatCurrency(total)}</span>
-                </p>
-              </div>
-              <button
-                id="cart-delete-btn"
-                class="cart-delete-btn"
-                type="button"
-                aria-label="Remove ${PRODUCT.title} from cart"
-              >
-                <svg width="14" height="16" viewBox="0 0 14 16" fill="currentColor" aria-hidden="true">
-                  <path d="M0 2.625V1.75C0 1.334.334 1 .75 1h3.5l.294-.584A.741.741 0 0 1 5.213 0h3.571a.75.75 0 0 1 .672.416L9.75 1h3.5c.416 0 .75.334.75.75v.875a.376.376 0 0 1-.375.375H.375A.376.376 0 0 1 0 2.625Zm13 1.75V14.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 1 14.5V4.375C1 4.169 1.169 4 1.375 4h11.25c.206 0 .375.169.375.375ZM4.5 6.5c0-.275-.225-.5-.5-.5s-.5.225-.5.5v7c0 .275.225.5.5.5s.5-.225.5-.5v-7Zm3 0c0-.275-.225-.5-.5-.5s-.5.225-.5.5v7c0 .275.225.5.5.5s.5-.225.5-.5v-7Zm3 0c0-.275-.225-.5-.5-.5s-.5.225-.5.5v7c0 .275.225.5.5.5s.5-.225.5-.5v-7Z" />
-                </svg>
-              </button>
+            <div class="cart-items-list">${itemsHtml}</div>
+            <div class="cart-summary-row">
+              <span>Total</span>
+              <span>${formatCurrency(grandTotal)}</span>
             </div>
             <button id="checkout-btn" class="btn-primary" type="button">Checkout</button>
           </div>
         `;
 
-        document.getElementById("cart-delete-btn").addEventListener("click", () => {
-          cartQuantity = 0;
-          renderCart();
-          announce("Cart cleared.");
-          showToast("Item removed from cart");
+        cartBody.querySelectorAll("[data-remove-id]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const removeId = btn.dataset.removeId;
+            cartItems = cartItems.filter((entry) => entry.id !== removeId);
+            renderCart();
+            announce("Item removed from cart.");
+            showToast("Item removed from cart");
+          });
         });
 
         document.getElementById("checkout-btn").addEventListener("click", () => {
-          showToast(`Proceeding to checkout (${cartQuantity} item${cartQuantity > 1 ? "s" : ""})`);
+          showToast(`Proceeding to checkout (${totalCount} item${totalCount > 1 ? "s" : ""})`);
           announce("Proceeding to checkout");
         });
       }
@@ -315,12 +599,32 @@
           announce("Please select a quantity greater than 0 before adding to cart.");
           return;
         }
-        cartQuantity += selectedQuantity;
+        addToCart(activeProduct.id, selectedQuantity);
         selectedQuantity = 0;
         qtyValue.textContent = "0";
-        renderCart();
         showToast("Added to cart");
-        announce(`${PRODUCT.title} added to cart. Total items in cart: ${cartQuantity}.`);
+        announce(
+          `${activeProduct.title} added to cart. Total items in cart: ${getTotalCartCount()}.`
+        );
+      });
+
+      // PDP Back Button
+      pdpBackBtn.addEventListener("click", () => {
+        navigateTo(lastSection || "collections");
+      });
+
+      // Collections Filter Pills
+      collectionsFilterBar.querySelectorAll(".filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          collectionsFilter = btn.dataset.filter;
+          collectionsFilterBar.querySelectorAll(".filter-btn").forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle("is-active", active);
+            b.setAttribute("aria-pressed", active ? "true" : "false");
+          });
+          renderCollections();
+          announce(`Showing ${collectionsFilter} sneakers in Collections`);
+        });
       });
 
       // Gallery Navigation
@@ -360,24 +664,26 @@
       });
 
       // Initialize
-      renderThumbnails(desktopThumbnails, updateActiveImage);
-      renderThumbnails(lightboxThumbnails, updateActiveImage);
-      updateActiveImage(0);
+      renderCollections();
+      renderCatalogGrid(menGrid, MEN_PRODUCTS, "men");
+      renderCatalogGrid(womenGrid, WOMEN_PRODUCTS, "women");
+      populateProductPage(WOMEN_PRODUCTS[0], "women");
       renderCart();
 
       /* ------------------------------------------------------------------
-         SPA Routing (Collections, Men, Women, About, Contact)
+         SPA Hash Routing (Collections, Men, Women, Product, About, Contact)
          ------------------------------------------------------------------ */
       const allViews = document.querySelectorAll(".app-view");
       const routeLinks = document.querySelectorAll("[data-route]");
 
-      function navigateTo(route) {
+      function setActiveView(viewName, navHighlightRoute) {
         allViews.forEach((view) => {
-          view.classList.toggle("is-active", view.dataset.view === route);
+          view.classList.toggle("is-active", view.dataset.view === viewName);
         });
 
+        const highlight = navHighlightRoute || viewName;
         document.querySelectorAll(".desktop-nav-link").forEach((link) => {
-          const active = link.dataset.route === route;
+          const active = link.dataset.route === highlight;
           link.classList.toggle("is-active", active);
           if (active) {
             link.setAttribute("aria-current", "page");
@@ -385,11 +691,46 @@
             link.removeAttribute("aria-current");
           }
         });
+      }
 
+      function navigateTo(route, updateHash = true) {
+        if (route === "product") {
+          openProductPage(activeProduct.id, lastSection, updateHash);
+          return;
+        }
+
+        if (["collections", "men", "women"].includes(route)) {
+          lastSection = route;
+        }
+
+        setActiveView(route, route);
+        if (updateHash) {
+          window.location.hash = `#${route}`;
+        }
         closeDrawer();
         toggleCart(false);
         window.scrollTo({ top: 0, behavior: "smooth" });
         announce(`Navigated to ${route} page`);
+      }
+
+      function handleHashChange() {
+        const rawHash = window.location.hash.replace(/^#/, "");
+        if (!rawHash) {
+          openProductPage(WOMEN_PRODUCTS[0].id, "women", false);
+          return;
+        }
+
+        if (rawHash.startsWith("product/")) {
+          const productId = rawHash.slice("product/".length);
+          const product = getProductById(productId);
+          openProductPage(product.id, lastSection || product.category, false);
+          return;
+        }
+
+        const validRoutes = ["collections", "men", "women", "about", "contact"];
+        if (validRoutes.includes(rawHash)) {
+          navigateTo(rawHash, false);
+        }
       }
 
       routeLinks.forEach((el) => {
@@ -401,6 +742,11 @@
           }
         });
       });
+
+      window.addEventListener("hashchange", handleHashChange);
+      if (window.location.hash) {
+        handleHashChange();
+      }
 
       /* ------------------------------------------------------------------
          Contact Form Submission
@@ -425,21 +771,21 @@
          Interactive Design Showcase Bar Controls
          ------------------------------------------------------------------ */
       document.getElementById("preview-empty-cart").addEventListener("click", () => {
-        cartQuantity = 0;
+        cartItems = [];
         renderCart();
         toggleCart(true);
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
 
       document.getElementById("preview-filled-cart").addEventListener("click", () => {
-        cartQuantity = 3;
+        cartItems = [{ id: WOMEN_PRODUCTS[0].id, qty: 3 }];
         renderCart();
         toggleCart(true);
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
 
       document.getElementById("preview-lightbox").addEventListener("click", () => {
-        navigateTo("women");
+        openProductPage(activeProduct.id, lastSection);
         lastFocusedElement = document.activeElement;
         updateActiveImage(currentImageIndex);
         lightboxOverlay.classList.add("is-open");
