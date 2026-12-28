@@ -1,6 +1,6 @@
  (function () {
       "use strict";
-
+      
       /* ------------------------------------------------------------------
          Product Catalog Data (Men's duplicated into Women's lineup)
          ------------------------------------------------------------------ */
@@ -17,23 +17,23 @@
           discount: 50,
           images: [
             {
-              src: "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=1000&q=85",
-              thumb: "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=240&q=80",
+              src: "./images/image-product-1.jpg",
+              thumb: "./images/image-product-1-thumbnail.jpg",
               alt: "Fall Limited Edition Sneakers — side and sole view on warm orange background"
             },
             {
-              src: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=1000&q=85",
-              thumb: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=240&q=80",
+              src: "./images/image-product-2.jpg",
+              thumb: "./images/image-product-2-thumbnail.jpg",
               alt: "Fall Limited Edition Sneakers — elevated angled view on neutral surface"
             },
             {
-              src: "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=1000&q=85",
-              thumb: "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=240&q=80",
+              src: "./images/image-product-3.jpg",
+              thumb: "./images/image-product-3-thumbnail.jpg",
               alt: "Fall Limited Edition Sneakers — profile view highlighting sole and laces"
             },
             {
-              src: "https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=1000&q=85",
-              thumb: "https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=240&q=80",
+              src: "./images/image-product-4.jpg",
+              thumb: "./images/image-product-4-thumbnail.jpg",
               alt: "Fall Limited Edition Sneakers — close-up studio shot"
             }
           ]
@@ -50,24 +50,24 @@
           discount: 25,
           images: [
             {
-              src: "https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=1000&q=85",
-              thumb: "https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=240&q=80",
-              alt: "Apex Court Low — studio profile view"
-            },
-            {
-              src: "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=1000&q=85",
-              thumb: "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=240&q=80",
+              src: "./images/image-product-2.jpg",
+              thumb: "./images/image-product-2-thumbnail.jpg",
               alt: "Apex Court Low — warm angled view"
             },
             {
-              src: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=1000&q=85",
-              thumb: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=240&q=80",
+              src: "./images/image-product-3.jpg",
+              thumb: "./images/image-product-3-thumbnail.jpg",
               alt: "Apex Court Low — top angle view"
             },
             {
-              src: "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=1000&q=85",
-              thumb: "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=240&q=80",
+              src: "./images/image-product-4.jpg",
+              thumb: "./images/image-product-4-thumbnail.jpg",
               alt: "Apex Court Low — side lacing detail"
+            },
+            {
+              src: "./images/image-product-1.jpg",
+              thumb: "./images/image-product-1-thumbnail.jpg",
+              alt: "Apex Court Low — studio profile view"
             }
           ]
         },
@@ -83,24 +83,24 @@
           discount: 23,
           images: [
             {
-              src: "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=1000&q=85",
-              thumb: "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=240&q=80",
-              alt: "Trail Cruiser — side silhouette view"
-            },
-            {
-              src: "https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=1000&q=85",
-              thumb: "https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=240&q=80",
-              alt: "Trail Cruiser — close-up studio view"
-            },
-            {
-              src: "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=1000&q=85",
-              thumb: "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=240&q=80",
+              src: "./images/image-product-3.jpg",
+              thumb: "./images/image-product-3-thumbnail.jpg",
               alt: "Trail Cruiser — warm backdrop view"
             },
             {
-              src: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=1000&q=85",
-              thumb: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=240&q=80",
+              src: "./images/image-product-4.jpg",
+              thumb: "./images/image-product-4-thumbnail.jpg",
               alt: "Trail Cruiser — angled pair view"
+            },
+            {
+              src: "./images/image-product-1.jpg",
+              thumb: "./images/image-product-1-thumbnail.jpg",
+              alt: "Trail Cruiser — side silhouette view"
+            },
+            {
+              src: "./images/image-product-2.jpg",
+              thumb: "./images/image-product-2-thumbnail.jpg",
+              alt: "Trail Cruiser — close-up studio view"
             }
           ]
         },
@@ -116,24 +116,24 @@
           discount: 20,
           images: [
             {
-              src: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=1000&q=85",
-              thumb: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=240&q=80",
+              src: "./images/image-product-4.jpg",
+              thumb: "./images/image-product-4-thumbnail.jpg",
+              alt: "Pastel Street Runners — sole and heel detail"
+            },
+            {
+              src: "./images/image-product-1.jpg",
+              thumb: "./images/image-product-1-thumbnail.jpg",
               alt: "Pastel Street Runners — elevated angled view"
             },
             {
-              src: "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=1000&q=85",
-              thumb: "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=240&q=80",
+              src: "./images/image-product-2.jpg",
+              thumb: "./images/image-product-2-thumbnail.jpg",
               alt: "Pastel Street Runners — side profile"
             },
             {
-              src: "https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=1000&q=85",
-              thumb: "https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=240&q=80",
+              src: "./images/image-product-3.jpg",
+              thumb: "./images/image-product-3-thumbnail.jpg",
               alt: "Pastel Street Runners — studio shot"
-            },
-            {
-              src: "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=1000&q=85",
-              thumb: "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=240&q=80",
-              alt: "Pastel Street Runners — sole and heel detail"
             }
           ]
         }
