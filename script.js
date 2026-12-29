@@ -716,7 +716,8 @@
       function handleHashChange() {
         const rawHash = window.location.hash.replace(/^#/, "");
         if (!rawHash) {
-          openProductPage(WOMEN_PRODUCTS[0].id, "women", false);
+          // openProductPage(WOMEN_PRODUCTS[0].id, "women", false);
+          navigateTo("collections", false);
           return;
         }
 
